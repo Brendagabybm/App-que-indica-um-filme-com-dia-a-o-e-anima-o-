@@ -1,0 +1,55 @@
+#:kivy 2.3.1
+<SugestaoFilmeWidget>:
+    orientation: 'vertical'
+    padding: 20
+    spacing: 15
+
+    TextInput:
+        id: nome_input
+        hint_text: "Digite seu nome"
+        multiline: False
+        size_hint_y: None
+        height: 40
+
+    Label:
+        text: "Escolha um gênero:"
+        size_hint_y: None
+        height: 30
+
+    BoxLayout:
+        id: genero_group
+        size_hint_y: None
+        height: 40
+        spacing: 10
+
+        ToggleButton:
+            text: "Ação"
+            group: "genero"
+
+        ToggleButton:
+            text: "Comédia"
+            group: "genero"
+
+        ToggleButton:
+            text: "Animação"
+            group: "genero"
+
+    Button:
+        text: "Sugerir Filme"
+        size_hint_y: None
+        height: 50
+        on_press: root.sugerir_filme()
+
+    Button:
+        text: "Limpar"
+        size_hint_y: None
+        height: 40
+        on_press: root.limpar()
+
+    Label:
+        text: root.mensagem
+        text_size: self.width, None
+        halign: "center"
+        valign: "middle"
+        size_hint_y: None
+        height: self.texture_size[1] + 20
